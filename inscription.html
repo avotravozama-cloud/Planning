@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>S'inscrire</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#0e0e0e;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Conteneur principal */
+
+.container{
+    width:950px;
+    height:450px;
+    display:flex;
+    border-radius:10px;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Partie gauche */
+
+.left{
+    width:50%;
+    background:linear-gradient(135deg,#a6452d,#7a2d1c);
+    color:white;
+    padding:70px 60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left h1{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.left p{
+    max-width:260px;
+    line-height:1.6;
+}
+
+/* Partie droite */
+
+.right{
+    width:50%;
+    background:linear-gradient(145deg,#0f0f0f,#0f0f0f);
+    color:white;
+    padding:60px;
+    position:relative;
+}
+
+/* Diagonale */
+
+.right::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120px;
+    width:160px;
+    height:100%;
+    background:linear-gradient(145deg,#0f0f0f,#0f0f0f);
+    transform:skewX(-10deg);
+}
+
+/* Titre */
+
+.right h2{
+    margin-bottom:40px;
+}
+
+/* Inputs */
+
+.input-group{
+    margin-bottom:25px;
+}
+
+.input-group input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-bottom:1px solid #aaa;
+    background:transparent;
+    color:white;
+    outline:none;
+}
+
+
+/* Bouton */
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(to right,#c94b2b,#8b2a1a);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+/* Texte bas */
+
+.signin{
+    margin-top:20px;
+    font-size:14px;
+}
+
+.signin a{
+    color:#ff6a4a;
+    text-decoration:none;
+    font-weight:bold;
+}
+h2{
+    text-align: center;
+    align-items: center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h1>BIENVENUE !</h1>
+
+<p>
+Nous sommes ravis de vous accueillir. Si vous avez besoin d’aide, n’hésitez pas à nous contacter. 😊
+</p>
+
+</div>
+
+<div class="right">
+
+<h2>S'inscrire</h2>
+
+<div class="input-group">
+<input type="text" placeholder="Username">
+</div>
+
+<div class="input-group">
+<input type="email" placeholder="Email">
+</div>
+
+<div class="input-group">
+<input type="password" placeholder="Password">
+</div>
+
+<button>S'inscrire</button>
+
+<div class="signin">
+Vous avez déjà une compte ? <a href="login.html">Se connecter</a>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

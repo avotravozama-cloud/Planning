@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire de Saisie - Planning</title>
+    <style>
+        /* Styles CSS */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; color: #fff; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 260px; height: 100vh; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px); padding: 20px; border-right: 1px solid rgba(255, 255, 255, 0.1); }
+        .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .logo-icon { width: 45px; height: 45px; background: linear-gradient(135deg, #e94560, #ff6b6b); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
+        .logo-text { font-size: 22px; font-weight: 700; }
+        .nav-menu { list-style: none; }
+        .nav-item { margin-bottom: 8px; }
+        .nav-link { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: rgba(255, 255, 255, 0.7); text-decoration: none; border-radius: 10px; transition: all 0.3s ease; }
+        .nav-link:hover, .nav-link.active { background: rgba(233, 69, 96, 0.2); color: #e94560; }
+        .nav-link.active { background: linear-gradient(135deg, rgba(233, 69, 96, 0.3), rgba(255, 107, 107, 0.2)); border-left: 3px solid #e94560; }
+        .nav-icon { width: 20px; height: 20px; fill: currentColor; }
+        .main-content { margin-left: 260px; padding: 30px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; font-weight: 600; }
+        .header p { color: rgba(255, 255, 255, 0.6); margin-top: 5px; }
+        .user-profile { display: flex; align-items: center; gap: 15px; }
+        .notification-btn { width: 45px; height: 45px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); border: none; color: white; cursor: pointer; position: relative; transition: all 0.3s ease; }
+        .notification-btn:hover { background: rgba(255, 255, 255, 0.2); }
+        .notification-badge { position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; background: #e94560; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+        .user-avatar { width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, #e94560, #ff6b6b); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 18px; }
+        .user-info { text-align: right; }
+        .user-name { font-weight: 600; }
+        .user-role { font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+
+        /* Formulaire */
+        .form-container { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border-radius: 16px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.1); max-width: 900px; }
+        .form-title { font-size: 20px; font-weight: 600; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; gap: 12px; }
+        .form-title svg { width: 24px; height: 24px; fill: #e94560; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full-width { grid-column: span 2; }
+        .form-label { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.8); display: flex; align-items: center; gap: 6px; }
+        .form-label .required { color: #e94560; }
+        .form-input, .form-select, .form-textarea { padding: 14px 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: white; font-size: 14px; font-family: inherit; transition: all 0.3s ease; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: #e94560; background: rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1); }
+        .form-input::placeholder, .form-textarea::placeholder { color: rgba(255, 255, 255, 0.4); }
+        .form-select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='rgba(255,255,255,0.5)'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 40px; }
+        .form-select option { background: #1a1a2e; color: white; padding: 10px; }
+        .form-textarea { min-height: 100px; resize: vertical; }
+        
+        /* Autres styles conservés */
+        .date-group { display: flex; gap: 15px; } .date-group .form-group { flex: 1; }
+        .range-container { display: flex; align-items: center; gap: 15px; }
+        .range-input { flex: 1; -webkit-appearance: none; appearance: none; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; outline: none; }
+        .range-input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #e94560, #ff6b6b); cursor: pointer; box-shadow: 0 2px 10px rgba(233, 69, 96, 0.4); }
+        .range-value { min-width: 50px; text-align: center; font-weight: 600; color: #e94560; font-size: 16px; }
+        .priority-options { display: flex; gap: 15px; }
+        .priority-option { flex: 1; padding: 12px 16px; border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 10px; cursor: pointer; transition: all 0.3s ease; text-align: center; }
+        .priority-option input { display: none; }
+        .priority-option .priority-dot { width: 12px; height: 12px; border-radius: 50%; margin: 0 auto 8px; }
+        .priority-option.haute .priority-dot { background: #ef4444; } .priority-option.moyenne .priority-dot { background: #f59e0b; } .priority-option.basse .priority-dot { background: #10b981; }
+        .priority-option span { font-size: 13px; font-weight: 500; }
+        .priority-option:hover { border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.05); }
+        .priority-option:has(input:checked) { border-color: #e94560; background: rgba(233, 69, 96, 0.1); }
+        .priority-option.haute:has(input:checked) { border-color: #ef4444; background: rgba(239, 68, 68, 0.15); }
+        .priority-option.moyenne:has(input:checked) { border-color: #f59e0b; background: rgba(245, 158, 11, 0.15); }
+        .priority-option.basse:has(input:checked) { border-color: #10b981; background: rgba(16, 185, 129, 0.15); }
+        .status-options { display: flex; gap: 10px; flex-wrap: wrap; }
+        .status-option { padding: 10px 16px; border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 25px; cursor: pointer; transition: all 0.3s ease; font-size: 13px; font-weight: 500; }
+        .status-option input { display: none; }
+        .status-option:hover { border-color: rgba(255, 255, 255, 0.3); }
+        .status-option.en-cours:has(input:checked) { background: rgba(59, 130, 246, 0.2); color: #3b82f6; border-color: #3b82f6; }
+        .status-option.termine:has(input:checked) { background: rgba(16, 185, 129, 0.2); color: #10b981; border-color: #10b981; }
+        .status-option.planifie:has(input:checked) { background: rgba(245, 158, 11, 0.2); color: #f59e0b; border-color: #f59e0b; }
+        .status-option.en-attente:has(input:checked) { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; border-color: #8b5cf6; }
+        .avatar-options { display: flex; gap: 10px; flex-wrap: wrap; }
+        .avatar-option { width: 40px; height: 40px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; }
+        .avatar-option input { display: none; }
+        .avatar-option:hover { transform: scale(1.1); }
+        .avatar-option:has(input:checked) { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3); }
+        .avatar-option.color-1 { background: linear-gradient(135deg, #3b82f6, #8b5cf6); } .avatar-option.color-2 { background: linear-gradient(135deg, #10b981, #059669); } .avatar-option.color-3 { background: linear-gradient(135deg, #f59e0b, #d97706); } .avatar-option.color-4 { background: linear-gradient(135deg, #ef4444, #dc2626); } .avatar-option.color-5 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); } .avatar-option.color-6 { background: linear-gradient(135deg, #06b6d4, #0891b2); } .avatar-option.color-7 { background: linear-gradient(135deg, #ec4899, #db2777); } .avatar-option.color-8 { background: linear-gradient(135deg, #84cc16, #65a30d); }
+
+        /* Buttons */
+        .form-actions { display: flex; gap: 15px; margin-top: 30px; padding-top: 25px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .btn { padding: 14px 28px; border: none; border-radius: 10px; cursor: pointer; font-weight: 500; font-size: 15px; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .btn-primary { background: linear-gradient(135deg, #e94560, #ff6b6b); color: white; flex: 1; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.1); color: white; }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); }
+        .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4); }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); } .main-content { margin-left: 0; }
+            .form-grid { grid-template-columns: 1fr; } .form-group.full-width { grid-column: span 1; }
+            .date-group { flex-direction: column; } .priority-options { flex-direction: column; }
+            .form-actions { flex-direction: column; } .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">P</div>
+            <span class="logo-text">PlanTeam</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="planning.html" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+                    Planning
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="equipe.html" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    Équipe
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+                    Tâche
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div>
+                <h1 id="page-title">Formulaire de Saisie</h1>
+                <p id="page-subtitle">Ajouter une nouvelle tâche au planning</p>
+            </div>
+            <div class="user-profile">
+                <button class="notification-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                    <span class="notification-badge">5</span>
+                </button>
+                <div class="user-avatar">AD</div>
+                <div class="user-info">
+                    <div class="user-name">Admin Dept</div>
+                    <div class="user-role">Responsable Planning</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="form-container">
+            <h2 class="form-title">
+                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span id="form-title-text">Nouvelle Tâche de Planification</span>
+            </h2>
+
+            <form id="planning-form">
+                <!-- Champ caché pour l'ID en édition -->
+                <input type="hidden" id="edit-id" name="edit-id" value="">
+
+                <!-- Informations Employé -->
+                <div class="form-grid">
+                    <!-- 1. Nom de l'employé : Liste déroulante depuis équipe -->
+                    <div class="form-group">
+                        <label class="form-label">Nom de l'employé <span class="required">*</span></label>
+                        <select class="form-select" id="employee-name" name="employee-name" required>
+                            <option value="">-- Sélectionner un employé --</option>
+                            <!-- Options générées par JS -->
+                        </select>
+                    </div>
+
+                    <!-- 2. Poste / Fonction : Liste déroulante depuis équipe -->
+                    <div class="form-group">
+                        <label class="form-label">Poste / Fonction <span class="required">*</span></label>
+                        <select class="form-select" id="position" name="position" required>
+                            <option value="">-- Sélectionner une fonction --</option>
+                            <!-- Options générées par JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Couleur de l'avatar <span class="required">*</span></label>
+                        <div class="avatar-options" id="avatar-options">
+                            <label class="avatar-option color-1"><input type="radio" name="avatar-color" value="color-1"></label>
+                            <label class="avatar-option color-2"><input type="radio" name="avatar-color" value="color-2"></label>
+                            <label class="avatar-option color-3"><input type="radio" name="avatar-color" value="color-3"></label>
+                            <label class="avatar-option color-4"><input type="radio" name="avatar-color" value="color-4"></label>
+                            <label class="avatar-option color-5"><input type="radio" name="avatar-color" value="color-5"></label>
+                            <label class="avatar-option color-6"><input type="radio" name="avatar-color" value="color-6"></label>
+                            <label class="avatar-option color-7"><input type="radio" name="avatar-color" value="color-7"></label>
+                            <label class="avatar-option color-8"><input type="radio" name="avatar-color" value="color-8"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informations Tâche -->
+                <div class="form-grid" style="margin-top: 25px;">
+                    <div class="form-group full-width">
+                        <label class="form-label">Titre de la tâche <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="task-title" name="task-title" placeholder="Ex: Refonte Site Web" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label">Description de la tâche</label>
+                        <textarea class="form-textarea" id="task-description" name="task-description" placeholder="Décrivez la tâche en détail..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Période -->
+                <div class="form-grid" style="margin-top: 25px;">
+                    <div class="form-group full-width">
+                        <label class="form-label">Période de réalisation <span class="required">*</span></label>
+                        <div class="date-group">
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 12px; color: rgba(255,255,255,0.6);">Date de début</label>
+                                <input type="date" class="form-input" id="date-start" name="date-start" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 12px; color: rgba(255,255,255,0.6);">Date de fin</label>
+                                <input type="date" class="form-input" id="date-end" name="date-end" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progression -->
+                <div class="form-grid" style="margin-top: 25px;">
+                    <div class="form-group">
+                        <label class="form-label">Progression (%) <span class="required">*</span></label>
+                        <div class="range-container">
+                            <input type="range" class="range-input" id="progress-range" name="progress" min="0" max="100" value="0">
+                            <span class="range-value" id="progress-value">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Statut <span class="required">*</span></label>
+                        <div class="status-options" id="status-options">
+                            <label class="status-option planifie"><input type="radio" name="status" value="planifie" required> Planifié</label>
+                            <label class="status-option en-cours"><input type="radio" name="status" value="en-cours"> En cours</label>
+                            <label class="status-option terme"><input type="radio" name="status" value="termine"> Terminé</label>
+                            <label class="status-option en-attente"><input type="radio" name="status" value="en-attente"> En attente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Priorité -->
+                <div class="form-grid" style="margin-top: 25px;">
+                    <div class="form-group full-width">
+                        <label class="form-label">Niveau de priorité <span class="required">*</span></label>
+                        <div class="priority-options" id="priority-options">
+                            <label class="priority-option haute"><input type="radio" name="priority" value="haute" required><div class="priority-dot"></div><span>Haute</span></label>
+                            <label class="priority-option moyenne"><input type="radio" name="priority" value="moyenne"><div class="priority-dot"></div><span>Moyenne</span></label>
+                            <label class="priority-option basse"><input type="radio" name="priority" value="basse"><div class="priority-dot"></div><span>Basse</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='planning.html'">
+                        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        Annuler
+                    </button>
+                    <button type="submit" class="btn btn-success" id="btn-save">
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        Enregistrer
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-add">
+                        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        Enregistrer et Ajouter
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    <script>
+        // 1. Variables globales et mappings
+        const colorMap = {
+            'color-1': '#3b82f6', 'color-2': '#10b981', 'color-3': '#f59e0b', 'color-4': '#ef4444',
+            'color-5': '#8b5cf6', 'color-6': '#06b6d4', 'color-7': '#ec4899', 'color-8': '#84cc16'
+        };
+        const hexToColorKey = {};
+        for (let key in colorMap) { hexToColorKey[colorMap[key]] = key; }
+
+        let isEditMode = false;
+        let editId = null;
+        let teamMembers = []; // Stocker les membres en mémoire
+
+        // 2. Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressRange = document.getElementById('progress-range');
+            const progressValue = document.getElementById('progress-value');
+
+            progressRange.addEventListener('input', function() {
+                progressValue.textContent = this.value + '%';
+            });
+
+            // Charger les données de l'équipe pour les menus déroulants
+            loadTeamData();
+
+            // Vérifier si mode édition
+            const urlParams = new URLSearchParams(window.location.search);
+            editId = urlParams.get('id');
+
+            if (editId) {
+                loadTaskForEdit(editId);
+            }
+        });
+
+        // 3. Fonction pour charger les données de l'équipe (teamData)
+        function loadTeamData() {
+            teamMembers = JSON.parse(localStorage.getItem('teamData')) || [];
+            
+            // Remplir la liste des employés
+            const employeeSelect = document.getElementById('employee-name');
+            employeeSelect.innerHTML = '<option value="">-- Sélectionner un employé --</option>';
+            
+            // Remplir la liste des fonctions (sans doublons)
+            const positionSelect = document.getElementById('position');
+            positionSelect.innerHTML = '<option value="">-- Sélectionner une fonction --</option>';
+            const uniquePositions = [...new Set(teamMembers.map(m => m.fonction))]; // Liste unique des fonctions
+
+            if (teamMembers.length === 0) {
+                // Si aucun membre enregistré, on peut ajouter une option manuelle ou laisser vide
+                const opt = document.createElement('option');
+                opt.value = "manual";
+                opt.textContent = "Aucun membre enregistré (Saisie manuelle)";
+                employeeSelect.appendChild(opt);
+            } else {
+                teamMembers.forEach(member => {
+                    // Option Employé
+                    const optEmp = document.createElement('option');
+                    optEmp.value = member.nom;
+                    optEmp.textContent = member.nom;
+                    // On stocke la fonction et la couleur dans des data-attributs pour auto-remplissage
+                    optEmp.dataset.fonction = member.fonction;
+                    optEmp.dataset.couleur = member.couleur;
+                    employeeSelect.appendChild(optEmp);
+                });
+
+                // Options Fonction
+                uniquePositions.forEach(pos => {
+                    if(pos) { // Ignorer les valeurs vides
+                        const optPos = document.createElement('option');
+                        optPos.value = pos;
+                        optPos.textContent = pos;
+                        positionSelect.appendChild(optPos);
+                    }
+                });
+            }
+
+            // 4. Auto-remplissage lors de la sélection d'un employé
+            employeeSelect.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                if (selectedOption && selectedOption.dataset) {
+                    // Remplir automatiquement le poste
+                    if(selectedOption.dataset.fonction) {
+                        document.getElementById('position').value = selectedOption.dataset.fonction;
+                    }
+                    // Sélectionner automatiquement la couleur
+                    if(selectedOption.dataset.couleur) {
+                        const colorHex = selectedOption.dataset.couleur;
+                        const colorKey = hexToColorKey[colorHex] || 'color-1';
+                        const colorRadio = document.querySelector(`input[name="avatar-color"][value="${colorKey}"]`);
+                        if (colorRadio) colorRadio.checked = true;
+                    }
+                }
+            });
+        }
+
+        // 5. Fonction pour charger les données en mode Édition
+        function loadTaskForEdit(id) {
+            const tasks = JSON.parse(localStorage.getItem('planningData')) || [];
+            const task = tasks.find(t => t.id == id);
+
+            if (task) {
+                isEditMode = true;
+                
+                document.getElementById('page-title').textContent = "Modifier la Tâche";
+                document.getElementById('page-subtitle').textContent = "Modifiez les informations ci-dessous";
+                document.getElementById('form-title-text').textContent = "Modification de la Tâche";
+                document.getElementById('btn-save-add').style.display = 'none';
+
+                document.getElementById('edit-id').value = task.id;
+                
+                // Pour les selects, on vérifie si la valeur existe, sinon on l'ajoute temporairement
+                const employeeSelect = document.getElementById('employee-name');
+                if (![...employeeSelect.options].some(opt => opt.value === task.employe)) {
+                    const opt = document.createElement('option');
+                    opt.value = task.employe;
+                    opt.textContent = task.employe + " (Hors équipe)";
+                    employeeSelect.appendChild(opt);
+                }
+                employeeSelect.value = task.employe;
+
+                const positionSelect = document.getElementById('position');
+                if (![...positionSelect.options].some(opt => opt.value === task.poste)) {
+                    const opt = document.createElement('option');
+                    opt.value = task.poste;
+                    opt.textContent = task.poste;
+                    positionSelect.appendChild(opt);
+                }
+                positionSelect.value = task.poste;
+
+                document.getElementById('task-title').value = task.titre || '';
+                document.getElementById('task-description').value = task.description || '';
+                document.getElementById('date-start').value = task.dateDebut || '';
+                document.getElementById('date-end').value = task.dateFin || '';
+                document.getElementById('progress-range').value = task.progression || 0;
+                document.getElementById('progress-value').textContent = (task.progression || 0) + '%';
+
+                if (task.statut) {
+                    const statusRadio = document.querySelector(`input[name="status"][value="${task.statut}"]`);
+                    if (statusRadio) statusRadio.checked = true;
+                }
+
+                if (task.priorite) {
+                    const priorityRadio = document.querySelector(`input[name="priority"][value="${task.priorite}"]`);
+                    if (priorityRadio) priorityRadio.checked = true;
+                }
+
+                if (task.couleur) {
+                    const colorKey = hexToColorKey[task.couleur] || 'color-1';
+                    const colorRadio = document.querySelector(`input[name="avatar-color"][value="${colorKey}"]`);
+                    if (colorRadio) colorRadio.checked = true;
+                }
+            }
+        }
+
+        // 6. Gestion de la soumission
+        document.getElementById('planning-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            const taskData = {
+                id: isEditMode ? parseInt(editId) : Date.now(),
+                employe: data['employee-name'],
+                poste: data['position'],
+                titre: data['task-title'],
+                description: data['task-description'],
+                dateDebut: data['date-start'],
+                dateFin: data['date-end'],
+                progression: data['progress'],
+                statut: data['status'],
+                priorite: data['priority'],
+                couleur: colorMap[data['avatar-color']] || '#e94560',
+                date: new Date().toLocaleDateString('fr-FR')
+            };
+
+            let tasks = JSON.parse(localStorage.getItem('planningData')) || [];
+
+            if (isEditMode) {
+                const index = tasks.findIndex(t => t.id == editId);
+                if (index !== -1) tasks[index] = taskData;
+                alert('Tâche modifiée avec succès !');
+                window.location.href = 'planning.html';
+            } else {
+                tasks.push(taskData);
+                alert('Tâche enregistrée avec succès !');
+                if (document.activeElement.id === 'btn-save-add') {
+                     window.location.href = 'frplanning.html';
+                } else {
+                     window.location.href = 'planning.html';
+                }
+            }
+
+            localStorage.setItem('planningData', JSON.stringify(tasks));
+        });
+    </script>
+</body>
+</html>

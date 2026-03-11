@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f0f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 950px;
+            height: 500px;
+            display: flex;
+            overflow: hidden;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Partie gauche - Formulaire */
+        .left {
+            width: 50%;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            color: white;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .left h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .left .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 45px 14px 0;
+            border: none;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-wrapper input:focus {
+            border-bottom-color: #B22222;
+        }
+
+        .input-wrapper input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .input-wrapper .icon {
+            position: absolute;
+            right: 0;
+            width: 22px;
+            height: 22px;
+            fill: rgba(255, 255, 255, 0.5);
+            transition: fill 0.3s ease;
+        }
+
+        .input-wrapper input:focus + .icon {
+            fill: #B22222;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+        }
+
+        .remember input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #B22222;
+            cursor: pointer;
+        }
+
+        /* CORRECTION CSS ICI : Meilleure visibilité des liens */
+        .forgot, .signup-link {
+            color: #ff6b6b; /* Rouge vif pour contraster avec le fond sombre */
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .forgot:hover, .signup-link:hover {
+            color: #ff4b2b;
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #B22222, #8B0000);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(139, 0, 0, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(139, 0, 0, 0.5);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .divider span {
+            padding: 0 15px;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .social-btn:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .signup {
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Partie droite - Welcome */
+        .right {
+            width: 50%;
+            background: linear-gradient(135deg, #8e3b26, #b94b2e);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Diagonale décorative */
+        .right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -80px;
+            width: 200px;
+            height: 100%;
+            background: #121212;
+            transform: skewX(-15deg);
+            z-index: 1;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .right h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .right p {
+            max-width: 280px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 15px;
+        }
+
+        /* Cercles décoratifs */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .circle-1 { width: 150px; height: 150px; top: -50px; right: -50px; z-index: 3; }
+        .circle-2 { width: 100px; height: 100px; bottom: 30px; right: 50px; z-index: 3; }
+        .circle-3 { width: 60px; height: 60px; bottom: -20px; left: 100px; z-index: 3; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                width: 100%;
+                max-width: 450px;
+                height: auto;
+                flex-direction: column;
+            }
+
+            .left, .right {
+                width: 100%;
+                padding: 40px 30px;
+            }
+
+            .right::before { display: none; }
+            .right { order: -1; }
+            .right h1 { font-size: 32px; }
+            .social-login { flex-direction: column; }
+            
+            /* Ajustement des options sur mobile */
+            .options {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Partie gauche - Formulaire de connexion -->
+        <div class="left">
+            
+            <p class="subtitle">Connectez-vous à votre compte</p>
+
+            <!-- AJOUT ID au formulaire pour le JS -->
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="username" placeholder="Entrez votre username" required>
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="Entrez votre password" required>
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox">
+                        <span>Remember me</span>
+                    </label>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#" class="forgot">Forgot Password?</a>
+                        <!-- Lien S'inscrire déplacé pour plus de clarté -->
+                        
+                    </div>
+                </div>
+
+                <!-- BOUTON MODIFIE : Plus de lien à côté, juste le bouton -->
+                <button type="submit" class="login-btn">Login</button>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="social-login">
+                    <!-- Boutons Sociaux avec onclick ajouté -->
+                    <button type="button" class="social-btn" onclick="handleGoogleLogin()">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Google
+                    </button>
+                    <button type="button" class="social-btn" onclick="handleGithubLogin()">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                        </svg>
+                        GitHub
+                    </button>
+                </div>
+
+                <div class="signup">
+                    Pas de compte ? <a href="inscription.html" class="signup-link">Créer un compte</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Partie droite - Section Welcome -->
+        <div class="right">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+
+            <div class="welcome-content">
+                <h1>BON<br>RETOUR!</h1>
+                <p>
+                     Nous sommes heureux de vous avoir à nouveau parmi nous. Si vous avez besoin de quoi que ce soit, nous sommes là pour vous aider. 😊
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT JS POUR LES ACTIONS -->
+    <script>
+        // 1. Gestion du formulaire de connexion (Redirection vers planning.html)
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêche le rechargement de la page
+            
+            // On peut ajouter ici une vérification simple si on veut
+            // const username = document.getElementById('username').value;
+            // if(!username) return; 
+
+            // Redirection vers la page planning
+            window.location.href = 'planning.html';
+        });
+
+        // 2. Fonctions pour les boutons sociaux (Simulation)
+        function handleGoogleLogin() {
+            alert("Connexion via Google... (Fonctionnalité à implémenter)");
+            // Pour rediriger après alerte :
+            // window.location.href = 'planning.html'; 
+        }
+
+        function handleGithubLogin() {
+            alert("Connexion via GitHub... (Fonctionnalité à implémenter)");
+        }
+    </script>
+    <!-- Ajoutez cela à la fin de login.html -->
+
+<script>
+    // 1. Gestion du formulaire de connexion
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Empêche le rechargement
+        
+        // Récupérer la valeur du champ username
+        const usernameInput = document.getElementById('username').value;
+        
+        if(usernameInput) {
+            // ENREGISTREMENT DANS LOCALSTORAGE
+            localStorage.setItem('loggedInUser', usernameInput);
+            
+            // Redirection vers la page planning
+            window.location.href = 'planning.html';
+        } else {
+            alert("Veuillez entrer un nom d'utilisateur.");
+        }
+    });
+
+    // 2. Fonctions pour les boutons sociaux (Simulation)
+    function handleGoogleLogin() {
+        // Simuler un utilisateur Google
+        localStorage.setItem('loggedInUser', 'Utilisateur Google');
+        window.location.href = 'planning.html';
+    }
+
+    function handleGithubLogin() {
+        // Simuler un utilisateur GitHub
+        localStorage.setItem('loggedInUser', 'Utilisateur GitHub');
+        window.location.href = 'planning.html';
+    }
+</script>
+</body>
+</html>
